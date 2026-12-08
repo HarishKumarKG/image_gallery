@@ -5,6 +5,9 @@ name: CI
 
 on:
   push:
+    # Every branch, but NOT tags: a v1.2.0 tag is built by release.yml (it runs the tests too),
+    # so CI doesn't build the same commit a second time
+    branches: [ "**" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
